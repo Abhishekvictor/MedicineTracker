@@ -1,19 +1,15 @@
-import { Text, View, StyleSheet, Animated} from "react-native";
-import{Ionicons} from '@expo/vector-icons'
-import { useEffect, useRef } from "react";
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
-import { router,} from "expo-router";
-
+import { useRouter } from "expo-router";
+import { useEffect, useRef } from "react";
+import { Animated, StyleSheet, Text, View } from "react-native";
 
 
 export default function SplachScreen() {
-
+  
+  const router = useRouter();
   const fadeAnim = useRef(new Animated.Value(0)).current
   const scaleAnim = useRef(new Animated.Value(0.5)).current
 
-  const Timer =setTimeout(() => {
-    router.replace('/../src/Screen/auth')
-  }, 2000);
   
   useEffect(()=>{
     Animated.parallel([
@@ -29,7 +25,20 @@ export default function SplachScreen() {
         useNativeDriver: true,
       }),
     ]).start()
+
+    const timer = setTimeout(() => {
+      router.replace("/src/screen/auth");
+    }, 2000);
+
+     return () => clearTimeout(timer);
+  
+
   }, [])
+
+  
+
+    
+  
   return (
     <View style={styles.container}>
       <Animated.View style={[
